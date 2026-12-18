@@ -19,12 +19,12 @@ class TransactionService extends BaseService
             $terminalId,
             [
                 'amount' => $amount,
-                'payment_type' => $paymentType,
+                'payment-type' => $paymentType,
                 'installments' => $installments,
-                'payment_tax' => $paymentTax,
+                'payment-tax' => $paymentTax,
                 'rebate' => $rebate,
                 'brand' => $brand,
-                'request_id' => $requestId,
+                'request-id' => $requestId,
             ]
         );
     }
@@ -36,7 +36,7 @@ class TransactionService extends BaseService
             $terminalId, 
             [
                 'amount' => $amount,
-                'payment_type' => 'billet_payment',
+                'payment-type' => 'billet_payment',
             ]
         );
     }
