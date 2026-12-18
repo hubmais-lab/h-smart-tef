@@ -11,13 +11,19 @@ class TerminalService extends BaseService
     }
     
     function list(
-        string $sellerId,
         int $page = 1,
         int $limit = 12,
+        ?string $sellerId = null,
         ?string $search = null,
         ?bool $smart = null
     )
     {
+        if(!$sellerId && function_exists('config'))
+            $sellerId = config('h-client.seller_id');
+
+        if(!$sellerId)
+            throw new \Exception('SellerId not found.', 400);
+
         return $this->client->get($this->getBasePathSeller($sellerId), array_filter(compact('page','limit', 'search', 'smart')));
     }
 }
