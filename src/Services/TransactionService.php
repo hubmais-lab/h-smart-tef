@@ -11,7 +11,8 @@ class TransactionService extends BaseService
         string $paymentTax = 'seller', 
         ?string $brand = null, 
         ?string $rebate = null, 
-        ?string $requestId = null
+        ?string $requestId = null,
+        ?string $callback = null
     )
     {
         return $this->command(
@@ -25,6 +26,7 @@ class TransactionService extends BaseService
                 'rebate' => $rebate,
                 'brand' => $brand,
                 'request-id' => $requestId,
+                'callback' => $callback,
             ]
         );
     }

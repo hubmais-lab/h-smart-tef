@@ -3,7 +3,10 @@ namespace Hubmais\HSmartTef\Services;
 
 class RequestService extends BaseService
 {
-    function doc(string $terminalId)
+    function doc(
+        string $terminalId,
+        string $callback
+    )
     {
         return $this->command(
             'request-doc',
@@ -11,7 +14,10 @@ class RequestService extends BaseService
         );
     }
 
-    function phone(string $terminalId)
+    function phone(
+        string $terminalId,
+        string $callback
+    )
     {
         return $this->command(
             'request-phone',
@@ -19,7 +25,10 @@ class RequestService extends BaseService
         );
     }
 
-    function ip(string $terminalId)
+    function ip(
+        string $terminalId,
+        string $callback
+    )
     {
         return $this->command(
             'request-ip',
@@ -27,7 +36,10 @@ class RequestService extends BaseService
         );
     }
 
-    function serial(string $terminalId)
+    function serial(
+        string $terminalId,
+        string $callback
+    )
     {
         return $this->command(
             'request-serial',
@@ -35,7 +47,10 @@ class RequestService extends BaseService
         );
     }
 
-    function appVersion(string $terminalId)
+    function appVersion(
+        string $terminalId,
+        string $callback
+    )
     {
         return $this->command(
             'request-app-version',
@@ -49,7 +64,12 @@ class RequestService extends BaseService
      * @param string $message Mensagem para a apresentação da opção, ex: 'Deseja informar seu CPF?'
      * @param array<string> $options Opções dinâmicas, ex: ['1:Sim','0:Não']
      */
-    function options(string $terminalId, string $message, array $options)
+    function options(
+        string $terminalId, 
+        string $message, 
+        array $options,
+        string $callback
+    )
     {
         return $this->command(
             'request-options',
